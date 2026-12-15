@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PulseBuy — Free Forever BuyBot for Base · Solana · Robinhood Chain</title>
-<meta name="description" content="A buy bot for your token's Telegram group, free forever. Every buy and sell of your token posted in seconds on Base, Solana and Robinhood Chain. Own-brand from $29/month, Launch Pack $99 once, Agency $199/month for 10 bots. No wallet connect, no KYC, no card.">
-<meta name="theme-color" content="#07080d">
-<meta property="og:title" content="PulseBuy — Free Forever BuyBot for your token group">
-<meta property="og:description" content="Every buy and sell of your token, posted in your Telegram group in seconds. Free forever on Base, Solana and Robinhood Chain — own-brand from $29/month. No wallet connect, no KYC.">
+<title>PulseBuy — Free BuyBot for Robinhood Chain · Base · Solana</title>
+<meta name="description" content="A buy bot for your token's Telegram group, free forever. Every buy and sell of your token posted in seconds — live on Robinhood Chain (Uniswap v4), Base and Solana. Own-brand $29/month, Launch Pack $99 once, Agency $199/month for 10 bots. No wallet connect, no KYC, no card.">
+<meta name="theme-color" content="#050505">
+<meta property="og:title" content="PulseBuy — Free BuyBot for Robinhood Chain, Base & Solana">
+<meta property="og:description" content="Every buy and sell of your token, posted in your Telegram group in seconds. Free forever on Robinhood Chain, Base and Solana — own-brand from $29/month. No wallet connect, no KYC.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PulseBuy">
 <meta property="og:url" content="https://pulsebuy.github.io/">
@@ -15,24 +15,28 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="PulseBuy — free Telegram buy bot with a sample buy alert in a token community chat">
+<meta property="og:image:alt" content="PulseBuy — free Telegram buy bot, live on Robinhood Chain, with a sample buy alert in a token community chat">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PulseBuy — Free Forever BuyBot for your token group">
-<meta name="twitter:description" content="Every buy and sell of your token, posted in your group in seconds. Free forever on Base, Solana and Robinhood Chain. Own-brand $29/month, no watermark.">
+<meta name="twitter:title" content="PulseBuy — Free BuyBot for Robinhood Chain, Base & Solana">
+<meta name="twitter:description" content="Every buy and sell of your token, posted in your group in seconds. Free forever on Robinhood Chain, Base and Solana. Own-brand $29/month, no watermark.">
 <meta name="twitter:image" content="https://pulsebuy.github.io/og-cover.png">
-<meta name="twitter:image:alt" content="PulseBuy — free Telegram buy bot with a sample buy alert in a token community chat">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307080d'/%3E%3Cpath d='M14 38l10-16 8 10 6-8 12 20' fill='none' stroke='%2322d3a7' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="twitter:image:alt" content="PulseBuy — free Telegram buy bot, live on Robinhood Chain">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050505'/%3E%3Cpath d='M14 38l10-16 8 10 6-8 12 20' fill='none' stroke='%23ccff00' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
   :root {
-    --bg: #07080d;
-    --bg-soft: #0d1018;
-    --panel: #11141d;
-    --line: #1e2330;
-    --text: #edf1f7;
-    --muted: #98a2b3;
-    --mint: #22d3a7;
-    --mint-dim: #0f3d33;
-    --violet: #8b7bff;
+    --bg: #050505;
+    --bg-warm: #0b0a06;
+    --panel: #101008;
+    --panel-2: #15140c;
+    --line: #23211a;
+    --line-soft: #1a1811;
+    --text: #ffffff;
+    --muted: #9a9789;
+    --muted-dim: #6f6c60;
+    --neon: #ccff00;
+    --neon-deep: #a6d400;
+    --gain: #00c805;
+    --loss: #ff5000;
     --tg: #229ed9;
     --radius: 18px;
     --max: 1120px;
@@ -55,240 +59,307 @@
   header {
     position: sticky; top: 0; z-index: 20;
     backdrop-filter: blur(14px);
-    background: rgba(7, 8, 13, .78);
-    border-bottom: 1px solid rgba(30, 35, 48, .7);
+    background: rgba(5, 5, 5, .82);
+    border-bottom: 1px solid rgba(255, 255, 255, .07);
   }
-  .nav { display: flex; align-items: center; justify-content: space-between; height: 66px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.01em; }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.02em; font-size: 18px; }
   .mark {
     width: 30px; height: 30px; border-radius: 9px;
-    background: radial-gradient(120% 120% at 20% 0%, #1c5c4c 0%, #0b1713 70%);
-    border: 1px solid #1f6a57;
+    background: var(--neon);
     display: grid; place-items: center;
+    box-shadow: 0 0 22px -4px rgba(204, 255, 0, .55);
   }
-  .mark svg { width: 18px; height: 18px; }
+  .mark svg { width: 19px; height: 19px; }
   .nav-links { display: flex; gap: 26px; font-size: 14px; color: var(--muted); }
-  .nav-links a:hover { color: var(--text); }
+  .nav-links a:hover { color: var(--neon); }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    border-radius: 12px; padding: 12px 18px; font-weight: 600; font-size: 15px;
-    border: 1px solid transparent; transition: transform .12s ease, background .12s ease;
+    border-radius: 999px; padding: 13px 22px; font-weight: 700; font-size: 15px;
+    border: 1px solid transparent; transition: transform .12s ease, background .12s ease, border-color .12s ease;
     white-space: nowrap;
   }
   .btn:active { transform: translateY(1px); }
   .btn-primary {
-    background: linear-gradient(180deg, #2ee6b6 0%, #16b98d 100%);
-    color: #04221b;
-    box-shadow: 0 8px 24px -10px rgba(34, 211, 167, .7);
+    background: var(--neon);
+    color: #0a0a00;
+    box-shadow: 0 10px 30px -12px rgba(204, 255, 0, .75);
   }
-  .btn-primary:hover { background: linear-gradient(180deg, #4af0c4 0%, #1cc79a 100%); }
-  .btn-ghost { border-color: var(--line); background: #0f1219; color: var(--text); }
-  .btn-ghost:hover { background: #151a24; }
-  .btn-sm { padding: 9px 14px; font-size: 14px; border-radius: 10px; }
+  .btn-primary:hover { background: #d9ff3d; box-shadow: 0 12px 34px -10px rgba(204, 255, 0, .85); }
+  .btn-ghost { border-color: var(--line); background: transparent; color: var(--text); }
+  .btn-ghost:hover { border-color: rgba(204, 255, 0, .55); color: var(--neon); }
+  .btn-sm { padding: 9px 16px; font-size: 14px; }
 
   /* ---------- hero ---------- */
   .hero {
     position: relative; overflow: hidden;
-    padding: 78px 0 64px;
+    padding: 86px 0 66px;
     background:
-      radial-gradient(60% 50% at 78% 8%, rgba(34, 211, 167, .12) 0%, transparent 60%),
-      radial-gradient(45% 45% at 12% 20%, rgba(139, 123, 255, .10) 0%, transparent 65%);
+      radial-gradient(58% 46% at 80% 4%, rgba(204, 255, 0, .13) 0%, transparent 62%),
+      radial-gradient(40% 40% at 4% 24%, rgba(0, 200, 5, .07) 0%, transparent 70%);
   }
-  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 54px; align-items: center; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(70% 60% at 50% 0%, #000 0%, transparent 78%);
+    -webkit-mask-image: radial-gradient(70% 60% at 50% 0%, #000 0%, transparent 78%);
+  }
+  .hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 54px; align-items: center; }
   .eyebrow {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
-    color: var(--mint); background: rgba(34, 211, 167, .08);
-    border: 1px solid rgba(34, 211, 167, .22);
-    padding: 6px 12px; border-radius: 999px; margin-bottom: 20px;
+    display: inline-flex; align-items: center; gap: 9px;
+    font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--neon); background: rgba(204, 255, 0, .08);
+    border: 1px solid rgba(204, 255, 0, .32);
+    padding: 7px 14px; border-radius: 999px; margin-bottom: 22px;
   }
-  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(34,211,167,.14); }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 0 4px rgba(204,255,0,.16); animation: pulse 2.2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
   h1 {
-    font-size: clamp(36px, 5.2vw, 58px);
-    line-height: 1.05; letter-spacing: -.03em; margin: 0 0 18px; font-weight: 800;
+    font-size: clamp(36px, 5.2vw, 60px);
+    line-height: 1.03; letter-spacing: -.035em; margin: 0 0 20px; font-weight: 800;
   }
-  h1 .grad {
-    background: linear-gradient(92deg, #2ee6b6 0%, #8b7bff 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .lede { font-size: 18.5px; color: #b9c2d0; max-width: 30em; margin: 0 0 28px; }
+  h1 .grad { color: var(--neon); }
+  .lede { font-size: 18.5px; color: #c9c6ba; max-width: 31em; margin: 0 0 30px; }
+  .lede b { color: #fff; font-weight: 700; }
   .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-  .trust { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 22px; color: var(--muted); font-size: 13.5px; }
+  .trust { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 24px; color: var(--muted); font-size: 13.5px; }
   .trust span { display: inline-flex; align-items: center; gap: 7px; }
-  .tick { color: var(--mint); font-weight: 700; }
+  .tick { color: var(--neon); font-weight: 800; }
+
+  /* ---------- chain strip ---------- */
+  .chains {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    margin-top: 40px; padding-top: 26px; border-top: 1px solid var(--line-soft);
+  }
+  .chain {
+    display: flex; align-items: center; gap: 11px;
+    font-size: 14px; color: #dcd9cd;
+  }
+  .chain .live {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--gain);
+    box-shadow: 0 0 10px rgba(0, 200, 5, .9); flex: 0 0 auto;
+  }
+  .chain b { font-weight: 700; }
+  .chain em { font-style: normal; color: var(--muted-dim); font-size: 12px; display: block; line-height: 1.3; }
+  .chain.first .live { background: var(--neon); box-shadow: 0 0 10px rgba(204, 255, 0, .95); }
 
   /* ---------- telegram mock ---------- */
   .phone {
-    background: linear-gradient(180deg, #131a26 0%, #0c1118 100%);
-    border: 1px solid var(--line); border-radius: 26px;
-    box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255,255,255,.04);
-    overflow: hidden;
+    background: linear-gradient(180deg, #16140c 0%, #0a0906 100%);
+    border: 1px solid #2b281c; border-radius: 26px;
+    box-shadow: 0 50px 90px -50px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255,255,255,.05);
+    overflow: hidden; position: relative;
+  }
+  .phone::after {
+    content: ""; position: absolute; inset: -1px; border-radius: 26px; pointer-events: none;
+    background: linear-gradient(140deg, rgba(204,255,0,.28), transparent 38%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude; padding: 1px;
   }
   .phone-top {
     display: flex; align-items: center; gap: 10px; padding: 14px 16px;
-    background: #17212f; border-bottom: 1px solid #1c2635;
+    background: #191709; border-bottom: 1px solid #2b281c;
   }
   .avatar {
-    width: 34px; height: 34px; border-radius: 50%;
-    background: linear-gradient(140deg, #2ee6b6, #1d7f68);
-    display: grid; place-items: center; font-size: 15px; font-weight: 800; color: #04241c;
+    width: 34px; height: 34px; border-radius: 10px;
+    background: var(--neon);
+    display: grid; place-items: center; font-size: 13px; font-weight: 900; color: #0a0a00;
+    letter-spacing: -.02em;
   }
-  .chat-title { font-size: 14.5px; font-weight: 600; }
-  .chat-sub { font-size: 11.5px; color: #7f8b9d; }
+  .chat-title { font-size: 14.5px; font-weight: 700; }
+  .chat-sub { font-size: 11.5px; color: #8b887a; }
   .chat-body { padding: 16px 14px 20px; display: flex; flex-direction: column; gap: 10px; background:
-    radial-gradient(80% 60% at 50% 0%, rgba(34,211,167,.05), transparent 70%), #0a0e15; }
+    radial-gradient(80% 60% at 50% 0%, rgba(204,255,0,.05), transparent 70%), #08080a; }
   .msg {
-    background: #16202e; border: 1px solid #1d2a3b; border-radius: 14px;
+    background: #17160f; border: 1px solid #2a2820; border-radius: 14px;
     padding: 11px 13px; font-size: 13.4px; line-height: 1.45; max-width: 92%;
-    box-shadow: 0 2px 6px rgba(0,0,0,.25);
+    box-shadow: 0 2px 8px rgba(0,0,0,.4);
   }
-  .msg .side { font-weight: 700; letter-spacing: .02em; }
-  .buy .side { color: #32e0a8; }
-  .sell .side { color: #ff7a7a; }
+  .msg .side { font-weight: 800; letter-spacing: .04em; font-size: 12.5px; }
+  .buy .side { color: var(--gain); }
+  .sell .side { color: var(--loss); }
   .msg .sym { font-weight: 700; }
-  .msg .amt { font-size: 15.5px; font-weight: 700; }
-  .msg .meta { color: #7f8b9d; font-size: 11.8px; margin-top: 3px; }
-  .msg .foot { color: #5f7f76; font-size: 10.8px; margin-top: 6px; letter-spacing: .01em; }
-  .msg .foot.paid { color: #56637a; }
-  .msg.small { max-width: 70%; font-size: 12.6px; }
-  .time { color: #56637a; font-size: 10.5px; align-self: flex-end; margin-top: -4px; }
+  .msg .amt { font-size: 15.5px; font-weight: 700; margin-top: 2px; }
+  .msg .meta { color: #8b887a; font-size: 11.8px; margin-top: 3px; }
+  .msg .foot { color: #8d9b5c; font-size: 10.8px; margin-top: 6px; letter-spacing: .01em; }
+  .msg .foot.paid { color: #7c7a6d; }
+  .msg.small { max-width: 72%; font-size: 12.6px; color: #cfccbf; background: #12110b; }
+  .time { color: #6f6c60; font-size: 10.5px; align-self: flex-end; margin-top: -2px; }
 
   /* ---------- sections ---------- */
-  section { padding: 74px 0; }
-  .sec-head { max-width: 660px; margin-bottom: 40px; }
-  h2 { font-size: clamp(26px, 3.4vw, 36px); letter-spacing: -.02em; margin: 0 0 12px; font-weight: 700; }
+  section { padding: 78px 0; }
+  .sec-head { max-width: 680px; margin-bottom: 40px; }
+  .kicker {
+    font-size: 11.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--neon); margin: 0 0 12px;
+  }
+  h2 { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -.03em; margin: 0 0 12px; font-weight: 800; }
   .sec-head p { color: var(--muted); margin: 0; font-size: 16.5px; }
+  .sec-head p + p { margin-top: 10px; }
 
   .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .step {
-    background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 24px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 26px; transition: border-color .15s ease;
   }
+  .step:hover { border-color: rgba(204,255,0,.32); }
   .step .n {
-    width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
-    background: rgba(34,211,167,.1); color: var(--mint); font-weight: 700; font-size: 14px;
-    border: 1px solid rgba(34,211,167,.22); margin-bottom: 14px;
+    width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center;
+    background: rgba(204,255,0,.1); color: var(--neon); font-weight: 800; font-size: 14px;
+    border: 1px solid rgba(204,255,0,.26); margin-bottom: 15px;
   }
-  .step h3 { margin: 0 0 6px; font-size: 16.5px; }
+  .step h3 { margin: 0 0 6px; font-size: 16.5px; letter-spacing: -.01em; }
   .step p { margin: 0; color: var(--muted); font-size: 14.5px; }
   code, .mono {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 12.8px; background: #0c1119; border: 1px solid var(--line);
-    padding: 2px 6px; border-radius: 6px; color: #cfe9e1;
+    font-size: 12.6px; background: rgba(204,255,0,.07); border: 1px solid rgba(204,255,0,.18);
+    padding: 2px 6px; border-radius: 6px; color: var(--neon);
   }
 
   .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .feature {
-    background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 22px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px; transition: border-color .15s ease, transform .15s ease;
   }
+  .feature:hover { border-color: rgba(204,255,0,.28); }
   .feature .ic {
-    width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
-    background: #0e1a18; border: 1px solid #1b3a33; margin-bottom: 14px; font-size: 16px;
+    width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center;
+    background: rgba(204,255,0,.08); border: 1px solid rgba(204,255,0,.2);
+    margin-bottom: 15px; font-size: 16px;
   }
-  .feature h3 { margin: 0 0 6px; font-size: 15.5px; }
+  .feature h3 { margin: 0 0 7px; font-size: 15.5px; letter-spacing: -.01em; }
   .feature p { margin: 0; color: var(--muted); font-size: 14px; }
+
+  /* ---------- robinhood spotlight ---------- */
+  .spot {
+    background:
+      radial-gradient(70% 100% at 100% 0%, rgba(204,255,0,.14), transparent 62%),
+      linear-gradient(180deg, #14130b 0%, #0a0906 100%);
+    border: 1px solid #34321f; border-radius: 28px; padding: 42px 38px;
+    display: grid; grid-template-columns: 1.02fr .98fr; gap: 40px; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .spot h2 { margin-bottom: 14px; }
+  .spot p { color: #c9c6ba; font-size: 16px; margin: 0 0 20px; }
+  .spot ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 11px; }
+  .spot li { display: flex; gap: 10px; font-size: 14.5px; color: #e2dfd2; }
+  .spot li .tick { flex: 0 0 auto; }
+  .spot-card {
+    background: #08080a; border: 1px solid #2b281c; border-radius: 20px; padding: 22px;
+    box-shadow: 0 40px 70px -50px rgba(0,0,0,.9);
+  }
+  .spot-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid #1c1b13; font-size: 13.5px; }
+  .spot-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+  .spot-row span { color: #8b887a; }
+  .spot-row b { font-weight: 700; }
+  .spot-row .on { color: var(--neon); font-weight: 800; font-size: 12px; letter-spacing: .06em; }
 
   /* ---------- pricing ---------- */
   .plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: stretch; }
   .plan-card {
     position: relative; display: flex; flex-direction: column;
-    background: var(--bg-soft); border: 1px solid var(--line);
-    border-radius: 22px; padding: 24px;
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 22px; padding: 26px 24px;
   }
   .plan-card.featured {
-    background: linear-gradient(180deg, #101c19 0%, #0b1110 100%);
-    border-color: #1d4a3f;
-    box-shadow: 0 30px 60px -40px rgba(34,211,167,.5);
+    background: linear-gradient(180deg, #1a190b 0%, #0c0b06 100%);
+    border-color: rgba(204,255,0,.45);
+    box-shadow: 0 34px 70px -44px rgba(204,255,0,.55);
   }
-  .plan-card .plan { font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--mint); font-weight: 700; }
-  .price-row { display: flex; align-items: baseline; gap: 8px; margin: 8px 0 2px; }
-  .price { font-size: 38px; font-weight: 800; letter-spacing: -.03em; }
+  .plan-card .plan { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--neon); font-weight: 800; }
+  .price-row { display: flex; align-items: baseline; gap: 8px; margin: 10px 0 2px; }
+  .price { font-size: 40px; font-weight: 800; letter-spacing: -.04em; }
   .per { color: var(--muted); font-size: 13.5px; }
-  .price-note { color: #9fb3ad; font-size: 13px; margin: 0 0 16px; min-height: 2.6em; }
-  .plan-card ul { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 9px; }
-  .plan-card li { display: flex; gap: 9px; font-size: 13.6px; color: #d5dde7; }
+  .price-note { color: #a8a597; font-size: 13px; margin: 0 0 16px; min-height: 2.6em; }
+  .plan-card ul { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 9px; }
+  .plan-card li { display: flex; gap: 9px; font-size: 13.6px; color: #dddad0; }
   .plan-card li .tick { flex: 0 0 auto; }
   .plan-card .btn { margin-top: auto; }
-  .plan-card .pay-note { font-size: 12px; color: #7f8b9d; margin: 12px 0 0; }
+  .plan-card .pay-note { font-size: 12px; color: #8b887a; margin: 12px 0 0; }
   .badge-free {
-    position: absolute; top: -12px; right: 20px; background: #20c79c; color: #04221b;
-    font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
-    letter-spacing: .02em;
+    position: absolute; top: -12px; right: 20px; background: var(--neon); color: #0a0a00;
+    font-size: 11.5px; font-weight: 900; padding: 4px 11px; border-radius: 999px;
+    letter-spacing: .03em;
   }
-  .badge-pop { background: #8b7bff; color: #100c2e; }
-  .pay-note { font-size: 13px; color: #7f8b9d; margin-top: 14px; }
+  .badge-pop { background: #fff; color: #0a0a00; }
+  .pay-note { font-size: 13px; color: #8b887a; margin-top: 14px; }
 
   /* ---------- affiliate + demo ---------- */
   .split { display: grid; grid-template-columns: 1.05fr .95fr; gap: 34px; align-items: center; }
   .panel {
-    background: var(--bg-soft); border: 1px solid var(--line);
+    background: var(--panel); border: 1px solid var(--line);
     border-radius: 22px; padding: 28px;
   }
   .panel.accent {
-    background: radial-gradient(80% 120% at 100% 0%, rgba(139,123,255,.12), transparent 70%), var(--bg-soft);
-    border-color: #2a2a4d;
+    background: radial-gradient(85% 120% at 100% 0%, rgba(204,255,0,.11), transparent 70%), var(--panel);
+    border-color: #34321f;
   }
   .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
-  .kpi { background: #0c1119; border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
-  .kpi b { display: block; font-size: 20px; letter-spacing: -.02em; }
+  .kpi { background: #0a0a07; border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+  .kpi b { display: block; font-size: 20px; letter-spacing: -.02em; color: var(--neon); }
   .kpi span { font-size: 12px; color: var(--muted); }
   .demo-card {
-    background: linear-gradient(180deg, #131a26 0%, #0c1118 100%);
-    border: 1px solid var(--line); border-radius: 22px; padding: 22px;
+    background: linear-gradient(180deg, #16140c 0%, #0a0906 100%);
+    border: 1px solid #2b281c; border-radius: 22px; padding: 22px;
   }
   .demo-msg {
-    background: #16202e; border: 1px solid #1d2a3b; border-radius: 14px;
-    padding: 12px 14px; font-size: 13.4px; line-height: 1.5;
+    background: #17160f; border: 1px solid #2a2820; border-radius: 14px;
+    padding: 13px 15px; font-size: 13.4px; line-height: 1.5;
   }
-  .demo-msg .lbl { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--mint); font-weight: 700; }
-  .demo-msg .amt { font-size: 15px; font-weight: 700; }
-  .demo-msg .meta { color: #7f8b9d; font-size: 11.8px; margin-top: 3px; }
+  .demo-msg .lbl { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--neon); font-weight: 800; }
+  .demo-msg .amt { font-size: 15px; font-weight: 700; margin-top: 2px; }
+  .demo-msg .meta { color: #8b887a; font-size: 11.8px; margin-top: 3px; }
 
   @media (max-width: 1000px) {
     .plans { grid-template-columns: repeat(2, 1fr); }
+    .spot { grid-template-columns: 1fr; padding: 34px 26px; }
   }
   @media (max-width: 900px) {
     .hero-grid, .split { grid-template-columns: 1fr; }
     .phone { max-width: 420px; }
     .steps, .features { grid-template-columns: 1fr 1fr; }
     .nav-links { display: none; }
+    .chains { grid-template-columns: 1fr; gap: 14px; }
   }
   @media (max-width: 620px) {
     .steps, .features, .plans { grid-template-columns: 1fr; }
     .kpis { grid-template-columns: 1fr; }
-    section { padding: 56px 0; }
-    .hero { padding: 52px 0 46px; }
-    .final { padding: 34px 20px; }
+    section { padding: 58px 0; }
+    .hero { padding: 56px 0 46px; }
+    .final { padding: 36px 20px; }
   }
   /* ---------- faq ---------- */
-  .faq { display: grid; gap: 10px; max-width: 820px; }
+  .faq { display: grid; gap: 10px; max-width: 840px; }
   details {
-    background: var(--bg-soft); border: 1px solid var(--line); border-radius: 14px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
     padding: 16px 18px;
   }
-  details[open] { border-color: #243247; }
-  summary { cursor: pointer; font-weight: 600; font-size: 15.5px; list-style: none; }
+  details[open] { border-color: rgba(204,255,0,.32); }
+  summary { cursor: pointer; font-weight: 700; font-size: 15.5px; list-style: none; }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; float: right; color: var(--mint); font-weight: 700; }
+  summary::after { content: "+"; float: right; color: var(--neon); font-weight: 800; }
   details[open] summary::after { content: "–"; }
   details p { margin: 10px 0 0; color: var(--muted); font-size: 14.5px; }
 
   /* ---------- final cta + footer ---------- */
   .final {
-    margin: 20px 0 0; padding: 46px 32px; text-align: center;
-    background: radial-gradient(70% 120% at 50% 0%, rgba(34,211,167,.13), transparent 70%), var(--bg-soft);
-    border: 1px solid var(--line); border-radius: 26px;
+    margin: 20px 0 0; padding: 52px 32px; text-align: center;
+    background: radial-gradient(70% 130% at 50% 0%, rgba(204,255,0,.15), transparent 70%), var(--panel);
+    border: 1px solid #34321f; border-radius: 28px;
   }
   .final h2 { margin-bottom: 8px; }
-  .final p { color: var(--muted); margin: 0 0 22px; }
-  footer { border-top: 1px solid var(--line); margin-top: 70px; padding: 30px 0 46px; }
+  .final p { color: var(--muted); margin: 0 0 24px; }
+  footer { border-top: 1px solid var(--line-soft); margin-top: 74px; padding: 32px 0 48px; }
   .foot-row { display: flex; justify-content: space-between; gap: 20px; align-items: center; color: var(--muted); font-size: 13.5px; flex-wrap: wrap; }
   .foot-links { display: flex; gap: 20px; }
-  .foot-links a:hover { color: var(--text); }
+  .foot-links a:hover { color: var(--neon); }
+  .disclaimer { margin-top: 20px; font-size: 11.5px; color: var(--muted-dim); max-width: 78ch; line-height: 1.6; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    * { transition: none !important; }
+    * { transition: none !important; animation: none !important; }
   }
 </style>
 </head>
@@ -298,11 +369,12 @@
   <div class="wrap nav">
     <a class="brand" href="#top">
       <span class="mark" aria-hidden="true">
-        <svg viewBox="0 0 64 64" fill="none"><path d="M12 40l12-20 9 12 6-9 13 22" stroke="#2ee6b6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 64 64" fill="none"><path d="M12 40l12-20 9 12 6-9 13 22" stroke="#0a0a00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </span>
       PulseBuy
     </a>
     <nav class="nav-links">
+      <a href="#robinhood">Robinhood Chain</a>
       <a href="#demo">Live demo</a>
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
@@ -316,60 +388,106 @@
 <main id="top">
 
 <section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow"><span class="dot"></span> Free forever buy bot · Base · Solana · Robinhood Chain</span>
-      <h1>Your community's buys, <span class="grad">free forever.</span></h1>
-      <p class="lede">
-        A buy bot for your token's Telegram group. Add it, send one command with
-        your contract address, and every buy and sell posts in seconds — no bot
-        token, no signup, no card, no expiry. Upgrade only when you want your own
-        bot name and no watermark.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://t.me/PulseBuyHostBot">Start free in Telegram</a>
-        <a class="btn btn-ghost" href="#pricing">Own-brand $29 · Launch $99 · Agency $199</a>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Live on Robinhood Chain · Base · Solana</span>
+        <h1>Your community's buys, <span class="grad">free forever.</span></h1>
+        <p class="lede">
+          A buy bot for your token's Telegram group. Add it, send one command with
+          your contract address, and every buy and sell posts in seconds — on
+          <b>Robinhood Chain</b>, Base and Solana. No bot token, no signup, no card,
+          no expiry. Upgrade only when you want your own bot name and no watermark.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://t.me/PulseBuyHostBot">Start free in Telegram</a>
+          <a class="btn btn-ghost" href="#pricing">Own-brand $29 · Launch $99 · Agency $199</a>
+        </div>
+        <div class="trust">
+          <span><span class="tick">✓</span> Free forever — $0</span>
+          <span><span class="tick">✓</span> No wallet connect</span>
+          <span><span class="tick">✓</span> No KYC</span>
+          <span><span class="tick">✓</span> No card</span>
+          <span><span class="tick">✓</span> Paid in USDC on Base</span>
+        </div>
       </div>
-      <div class="trust">
-        <span><span class="tick">✓</span> Free forever — $0</span>
-        <span><span class="tick">✓</span> Base · Solana · Robinhood Chain</span>
-        <span><span class="tick">✓</span> No wallet connect</span>
-        <span><span class="tick">✓</span> No KYC</span>
-        <span><span class="tick">✓</span> No card</span>
-        <span><span class="tick">✓</span> Paid in USDC on Base</span>
+
+      <div class="phone" role="img" aria-label="Example Telegram chat with buy alerts for a token on Robinhood Chain">
+        <div class="phone-top">
+          <div class="avatar">RH</div>
+          <div>
+            <div class="chat-title">Your token community</div>
+            <div class="chat-sub">Robinhood Chain · Uniswap v4 · example alert</div>
+          </div>
+        </div>
+        <div class="chat-body">
+          <div class="msg small">alerts are on — first buy lands as soon as someone trades</div>
+          <div class="msg buy">
+            <div><span class="side">BUY</span> · <span class="sym">$TOKEN</span></div>
+            <div class="amt">1,284,530.25 $TOKEN <span style="color:#a8a597;font-weight:600">(~$412.86)</span></div>
+            <div class="meta">price $0.0003214 · wallet 0x7a3f…91c2</div>
+            <div class="meta"><span style="color:var(--neon)">tx</span> · <span style="color:var(--neon)">chart</span></div>
+            <div class="foot">⚡ Powered by PulseBuy · free for your group</div>
+          </div>
+          <div class="msg buy">
+            <div><span class="side">BUY</span> · <span class="sym">$TOKEN</span></div>
+            <div class="amt">86,420.00 $TOKEN <span style="color:#a8a597;font-weight:600">(~$27.77)</span></div>
+            <div class="meta">price $0.0003214 · wallet 0x19bd…44e0</div>
+            <div class="foot">⚡ Powered by PulseBuy · free for your group</div>
+          </div>
+          <div class="msg sell">
+            <div><span class="side">SELL</span> · <span class="sym">$TOKEN</span></div>
+            <div class="amt">402,000.00 $TOKEN <span style="color:#a8a597;font-weight:600">(~$129.18)</span></div>
+            <div class="meta">price $0.0003214 · wallet 0xa1c6…8f21</div>
+            <div class="foot">⚡ Powered by PulseBuy · free for your group</div>
+          </div>
+          <div class="time">alerts post automatically — no bot commands in chat</div>
+        </div>
       </div>
     </div>
 
-    <div class="phone" role="img" aria-label="Example Telegram chat with buy alerts for a token called PULSE">
-      <div class="phone-top">
-        <div class="avatar">P</div>
-        <div>
-          <div class="chat-title">PULSE Community</div>
-          <div class="chat-sub">12,480 members · free bot, no setup</div>
-        </div>
+    <div class="chains">
+      <div class="chain first">
+        <span class="live" aria-hidden="true"></span>
+        <div><b>Robinhood Chain</b><em>Uniswap v4 pools · chain id 4663 · live</em></div>
       </div>
-      <div class="chat-body">
-        <div class="msg small">gm ☀️ chart looking spicy today</div>
-        <div class="msg buy">
-          <div><span class="side">🟢 BUY</span> · <span class="sym">$PULSE</span></div>
-          <div class="amt">1,284,530.25 $PULSE <span style="color:#9fb3ad;font-weight:600">(~$412.86)</span></div>
-          <div class="meta">price $0.0003214 · wallet <span class="mono" style="background:none;border:0;padding:0;color:#7f8b9d">0x7a3f…91c2</span></div>
-          <div class="meta"><span style="color:#2ee6b6">tx</span> · <span style="color:#2ee6b6">chart</span></div>
-          <div class="foot">⚡ Powered by PulseBuy · free for your group</div>
-        </div>
-        <div class="msg buy">
-          <div><span class="side">🟢 BUY</span> · <span class="sym">$PULSE</span></div>
-          <div class="amt">86,420.00 $PULSE <span style="color:#9fb3ad;font-weight:600">(~$27.77)</span></div>
-          <div class="meta">price $0.0003214 · wallet <span style="color:#7f8b9d">0x19bd…44e0</span></div>
-          <div class="foot">⚡ Powered by PulseBuy · free for your group</div>
-        </div>
-        <div class="msg sell">
-          <div><span class="side">🔴 SELL</span> · <span class="sym">$PULSE</span></div>
-          <div class="amt">402,000.00 $PULSE <span style="color:#9fb3ad;font-weight:600">(~$129.18)</span></div>
-          <div class="meta">price $0.0003214 · wallet <span style="color:#7f8b9d">0xa1c6…8f21</span></div>
-          <div class="foot">⚡ Powered by PulseBuy · free for your group</div>
-        </div>
-        <div class="time">alerts post automatically — no bot commands in chat</div>
+      <div class="chain">
+        <span class="live" aria-hidden="true"></span>
+        <div><b>Base</b><em>Uniswap v2 / v3 · live</em></div>
+      </div>
+      <div class="chain">
+        <span class="live" aria-hidden="true"></span>
+        <div><b>Solana</b><em>Pump.fun &amp; Raydium pairs · live</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="robinhood" style="padding-top:34px">
+  <div class="wrap">
+    <div class="spot">
+      <div>
+        <p class="kicker">Built for Robinhood Chain first</p>
+        <h2>v4-only tokens get alerts here, not silence</h2>
+        <p>
+          On Robinhood Chain almost everything trades through Uniswap v4, where a pool is
+          an id inside the PoolManager rather than its own contract. Most buy bots index
+          v3-style pools and post nothing. PulseBuy reads v4 swaps directly, so a brand-new
+          launch gets its first BUY alert within seconds of the first fill.
+        </p>
+        <ul>
+          <li><span class="tick">✓</span> <span><b>v4 native.</b> PoolManager swaps for your token, all pools — not just the first.</span></li>
+          <li><span class="tick">✓</span> <span><b>One command.</b> <span class="mono">/setup &lt;contract&gt;</span> auto-detects the chain; add <span class="mono">robinhood</span> to be explicit.</span></li>
+          <li><span class="tick">✓</span> <span><b>Real links.</b> Every alert carries the Robinhood Chain explorer tx and a chart button.</span></li>
+          <li><span class="tick">✓</span> <span><b>Free stays free.</b> The $0 plan is the full feed — no trial clock, no per-alert fee.</span></li>
+        </ul>
+      </div>
+      <div class="spot-card">
+        <div class="spot-row"><span>Network</span><b>Robinhood Chain</b></div>
+        <div class="spot-row"><span>DEX coverage</span><b>Uniswap v4 · all pools</b></div>
+        <div class="spot-row"><span>Alert latency</span><b>seconds after the swap</b></div>
+        <div class="spot-row"><span>Setup</span><b>one command in Telegram</b></div>
+        <div class="spot-row"><span>Free plan</span><span class="on">$0 FOREVER</span></div>
       </div>
     </div>
   </div>
@@ -378,6 +496,7 @@
 <section id="how">
   <div class="wrap">
     <div class="sec-head">
+      <p class="kicker">Setup</p>
       <h2>Live in two steps, free</h2>
       <p>No developer, no server, no card, no @BotFather. Add the bot to your group and tell it your token.</p>
     </div>
@@ -390,7 +509,7 @@
       <div class="step">
         <div class="n">2</div>
         <h3>Send <code>/setup &lt;contract address&gt;</code></h3>
-        <p>An EVM address or a Solana mint. Alerts begin on the next trade and never expire. Base, Solana and Robinhood Chain all work with this one command.</p>
+        <p>An EVM address or a Solana mint. Alerts begin on the next trade and never expire. Robinhood Chain, Base and Solana all work with this one command.</p>
       </div>
       <div class="step">
         <div class="n">3</div>
@@ -398,7 +517,7 @@
         <p>Own-brand ($29/month) puts the alerts on your own bot, with your name and logo, no PulseBuy line, plus banner/GIF, whale calls and Buy/Chart buttons.</p>
       </div>
     </div>
-    <p class="pay-note" style="max-width:660px">
+    <p class="pay-note" style="max-width:680px">
       Prefer your own bot from the start? Create one in @BotFather and send
       <code>/setup &lt;bot token&gt; &lt;contract address&gt;</code> — that is the Own-Brand setup, paid per month.
     </p>
@@ -408,6 +527,7 @@
 <section id="features">
   <div class="wrap">
     <div class="sec-head">
+      <p class="kicker">What you get</p>
       <h2>What your group sees</h2>
       <p>Fast, accurate, filtered — and free does not mean crippled here.</p>
     </div>
@@ -416,6 +536,11 @@
         <div class="ic">⚡</div>
         <h3>Alerts in seconds</h3>
         <p>Buys and sells read straight from the chain, posted within seconds of the trade — the same feed paid groups get.</p>
+      </div>
+      <div class="feature">
+        <div class="ic">🟩</div>
+        <h3>Robinhood Chain ready</h3>
+        <p>Uniswap v4 pools handled natively on chain id 4663, with explorer links that open the actual swap.</p>
       </div>
       <div class="feature">
         <div class="ic">🎚</div>
@@ -428,24 +553,19 @@
         <p>Pick the emoji prefix for alerts on the free plan; own-brand adds a banner or GIF and whale emphasis on big buys.</p>
       </div>
       <div class="feature">
-        <div class="ic">🪙</div>
-        <h3>Base · Solana · Robinhood Chain</h3>
-        <p>One command handles all three, including Robinhood Chain's Uniswap v4 pools. EVM contract or Solana mint, same bot.</p>
-      </div>
-      <div class="feature">
         <div class="ic">🤖</div>
         <h3>Your own bot, if you want it</h3>
         <p>Own-brand runs your @BotFather bot under your name and logo, so nothing points at us — or use ours for free and keep the small credit line.</p>
       </div>
       <div class="feature">
-        <div class="ic">🏢</div>
-        <h3>10 bots, one invoice</h3>
-        <p>Agency runs own-brand on up to 10 communities under a single $199/month invoice — for launchpads, KOLs and community managers.</p>
-      </div>
-      <div class="feature">
         <div class="ic">🧩</div>
         <h3>Every pair, not one</h3>
         <p>Trades across the token's indexed pools are watched, not just the first listing.</p>
+      </div>
+      <div class="feature">
+        <div class="ic">🏢</div>
+        <h3>10 bots, one invoice</h3>
+        <p>Agency runs own-brand on up to 10 communities under a single $199/month invoice — for launchpads, KOLs and community managers.</p>
       </div>
       <div class="feature">
         <div class="ic">🔒</div>
@@ -464,22 +584,23 @@
 <section id="demo">
   <div class="wrap">
     <div class="sec-head">
+      <p class="kicker">Proof</p>
       <h2>See a real trade before you set anything up</h2>
-      <p>No video, no mockup. Press one button in the bot and it posts a live Base trade
+      <p>No video, no mockup. Press one button in the bot and it posts a live on-chain trade
          in your chat — real token, real tx hash, exactly the format your group gets.</p>
     </div>
     <div class="split">
       <div>
         <div class="demo-card">
           <div class="demo-msg">
-            <div class="lbl">🎬 Live demo · PulseBuy</div>
-            <div style="margin-top:6px"><span style="color:#32e0a8;font-weight:700">🟢 BUY</span> · <b>$BRETT</b></div>
-            <div class="amt">1,284,530.25 $BRETT <span style="color:#9fb3ad;font-weight:600">(~$412.86)</span></div>
-            <div class="meta">price $0.3214 · wallet 0x7a3f…91c2</div>
-            <div class="meta"><span style="color:#2ee6b6">tx</span> · <span style="color:#2ee6b6">chart</span></div>
-            <div class="meta" style="margin-top:8px;color:#56637a">on-chain 12s ago · block 70,207,883</div>
+            <div class="lbl">Live demo · PulseBuy</div>
+            <div style="margin-top:6px"><span style="color:var(--gain);font-weight:800">BUY</span> · <b>$TOKEN</b></div>
+            <div class="amt">1,284,530.25 $TOKEN <span style="color:#a8a597;font-weight:600">(~$412.86)</span></div>
+            <div class="meta">price $0.0003214 · wallet 0x7a3f…91c2</div>
+            <div class="meta"><span style="color:var(--neon)">tx</span> · <span style="color:var(--neon)">chart</span></div>
+            <div class="meta" style="margin-top:8px;color:#6f6c60">on-chain 12s ago · example format</div>
           </div>
-          <p style="color:#7f8b9d;font-size:13px;margin:14px 0 0">
+          <p style="color:#8b887a;font-size:13px;margin:14px 0 0">
             Numbers above are illustrative of the format — the bot itself always posts
             the newest trade it finds on chain, or live DexScreener numbers if the market
             is quiet. Either way it is labelled, never invented.
@@ -487,13 +608,13 @@
         </div>
       </div>
       <div>
-        <h3 style="font-size:20px;margin:0 0 10px">/demo in the bot, any time</h3>
+        <h3 style="font-size:21px;margin:0 0 10px;letter-spacing:-.02em">/demo in the bot, any time</h3>
         <p style="color:var(--muted);font-size:15px;margin:0 0 18px">
           Open the bot, press <span class="mono">🎬 Live demo</span>, and you get a fresh
           trade in the chat within a second or two. Press it again for another one.
         </p>
         <ul style="list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px">
-          <li><span class="tick">✓</span> Real Base mainnet data (BRETT and other liquid tokens)</li>
+          <li><span class="tick">✓</span> Real mainnet data from the chain you run on</li>
           <li><span class="tick">✓</span> Same layout, emoji, links and buttons as a live group</li>
           <li><span class="tick">✓</span> No wallet, no signup — just a Telegram message</li>
         </ul>
@@ -506,12 +627,13 @@
 <section id="pricing">
   <div class="wrap">
     <div class="sec-head">
+      <p class="kicker">Pricing</p>
       <h2>Free forever, or your own product</h2>
       <p style="margin-bottom:14px">
         The alerts are free and stay free. The paid plans sell what free cannot:
         your own bot identity, no credit line, and hands-on setup.
       </p>
-      <p style="color:#7f8b9d;font-size:14px;margin:0">
+      <p style="color:#8b887a;font-size:14px;margin:0">
         Payments are USDC on Base to a single address. Each invoice has a unique cent
         amount (<span class="mono">29.07 USDC</span>, <span class="mono">99.07</span>,
         <span class="mono">199.07</span>), so the blockchain confirms your order by itself.
@@ -526,7 +648,7 @@
         <p class="price-note">one room, no expiry, no invoice</p>
         <ul>
           <li><span class="tick">✓</span> Every buy &amp; sell alert</li>
-          <li><span class="tick">✓</span> Base, Solana and Robinhood Chain</li>
+          <li><span class="tick">✓</span> Robinhood Chain, Base and Solana</li>
           <li><span class="tick">✓</span> Custom emoji prefix</li>
           <li><span class="tick">✓</span> Minimum buy filter</li>
           <li><span class="tick">✓</span> “Powered by PulseBuy” line under each alert</li>
@@ -589,6 +711,7 @@
   <div class="wrap split">
     <div>
       <div class="sec-head" style="margin-bottom:18px">
+        <p class="kicker">Affiliate</p>
         <h2>Earn 30% of every invoice you bring</h2>
         <p>
           Every account gets an invite link. When someone who joined through it pays —
@@ -604,7 +727,7 @@
       <a class="btn btn-primary" href="https://t.me/PulseBuyHostBot">Get my invite link</a>
     </div>
     <div class="panel accent">
-      <div class="plan" style="font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#a99cff;font-weight:700">Per paid invoice</div>
+      <div class="plan" style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--neon);font-weight:800">Per paid invoice</div>
       <div class="kpis">
         <div class="kpi"><b>$8.70</b><span>Own-Brand $29</span></div>
         <div class="kpi"><b>$29.70</b><span>Launch Pack $99</span></div>
@@ -622,9 +745,21 @@
 <section id="faq">
   <div class="wrap">
     <div class="sec-head">
+      <p class="kicker">FAQ</p>
       <h2>Questions people actually ask</h2>
     </div>
     <div class="faq">
+      <details>
+        <summary>Does it work for a token on Robinhood Chain?</summary>
+        <p>
+          Yes — that is the chain we build for first. Send
+          <span class="mono">/setup &lt;contract&gt;</span> and the bot recognises the chain
+          automatically, or add <span class="mono">robinhood</span> to be explicit
+          (<span class="mono">/setup &lt;contract&gt; robinhood</span>). Robinhood Chain's
+          Uniswap v4 pools are read through the PoolManager, so v4-only launches still get
+          alerts and explorer links.
+        </p>
+      </details>
       <details>
         <summary>Is free really free, or a trial?</summary>
         <p>
@@ -687,7 +822,7 @@
       <details>
         <summary>Which chains are supported?</summary>
         <p>
-          Base, Solana and Robinhood Chain — including Robinhood's Uniswap v4 pools,
+          Robinhood Chain, Base and Solana — including Robinhood's Uniswap v4 pools,
           which need their own handling because a v4 pool is not an address. Payments
           are always USDC on Base.
         </p>
@@ -707,7 +842,7 @@
 <div class="wrap">
   <div class="final">
     <h2>Ready when your next buy is</h2>
-    <p>Free forever on Base, Solana and Robinhood Chain. Own-brand $29/month, Launch Pack $99 once,
+    <p>Free forever on Robinhood Chain, Base and Solana. Own-brand $29/month, Launch Pack $99 once,
        Agency $199/month for ten bots. No signup, no wallet connect, no ads, no KYC.</p>
     <a class="btn btn-primary" href="https://t.me/PulseBuyHostBot">Start free in Telegram</a>
   </div>
@@ -716,15 +851,24 @@
 </main>
 
 <footer>
-  <div class="wrap foot-row">
-    <div>© <span id="y"></span> PulseBuy · Buy bot hosting for token communities</div>
-    <div class="foot-links">
-      <a href="#demo">Live demo</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#affiliate">Earn 30%</a>
-      <a href="#faq">FAQ</a>
-      <a href="https://t.me/PulseBuyHostBot">Telegram</a>
+  <div class="wrap">
+    <div class="foot-row">
+      <div>© <span id="y"></span> PulseBuy · Buy bot hosting for token communities</div>
+      <div class="foot-links">
+        <a href="#robinhood">Robinhood Chain</a>
+        <a href="#demo">Live demo</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://t.me/PulseBuyHostBot">Telegram</a>
+      </div>
     </div>
+    <p class="disclaimer">
+      PulseBuy is an independent Telegram bot hosting service. It is not affiliated with,
+      endorsed by, sponsored by or operated by Robinhood Markets, Inc. or any of its
+      affiliates. “Robinhood Chain” is named only to identify the network this software
+      supports, and no Robinhood trademark, logo or brand asset is used on this page.
+      Nothing here is financial advice or a promise of returns.
+    </p>
   </div>
 </footer>
 
