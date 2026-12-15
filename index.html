@@ -342,7 +342,10 @@
     border-color: rgba(204,255,0,.45);
     box-shadow: 0 34px 70px -44px rgba(204,255,0,.55);
   }
-  .plan-card .plan { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--neon); font-weight: 800; }
+  .plan-card .plan { display: inline-block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 800;
+    background: linear-gradient(92deg, #ccff00 0%, #14f195 42%, #6b9bff 76%, #b07bff 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent; }
   .price-row { display: flex; align-items: baseline; gap: 8px; margin: 10px 0 2px; }
   .price { font-size: 40px; font-weight: 800; letter-spacing: -.04em; }
   .per { color: var(--muted); font-size: 13.5px; }
